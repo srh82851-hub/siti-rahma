@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Siti Rahma</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header">
+    <nav>
+      <a href="index.html" class="logo" style="font-weight:700;text-decoration:none;">Siti Rahma<span style="color:var(--accent);">.</span></a>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <a href="index.html" style="text-decoration:none;">Home</a>
+        <a href="about.html" style="text-decoration:none;">About</a>
+        <a href="services.html" style="text-decoration:none;">Services</a>
+        <a href="gallery.html" style="text-decoration:none;">Gallery</a>
+        <a href="contact.html" class="active" style="text-decoration:none;">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width:1120px;margin:0 auto;padding:36px 20px;">
+    <span style="display:inline-block;padding:5px 14px;border-radius:999px;font-size:0.78rem;font-weight:700;background:var(--accent-soft);color:var(--accent);margin-bottom:10px;">Hubungi Saya</span>
+    <h1 style="font-size:2.1rem;margin:0 0 8px;">Kontak & Pesan</h1>
+    <p style="font-size:0.95rem;max-width:600px;margin-bottom:28px;">Silakan tinggalkan pesan, saran, atau pertanyaan melalui formulir di bawah ini.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start;">
+      <div class="card" style="padding:24px;border-radius:22px;">
+        <h2 style="font-size:1.25rem;margin:0 0 16px;">Kirim Pesan</h2>
+        <form id="sr-contact-form" novalidate style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <label style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:6px;">Nama Lengkap</label>
+            <input type="text" id="c-name" required placeholder="Masukkan nama Anda" style="width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border-subtle);background:var(--bg-main);color:var(--text-main);box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:6px;">Email</label>
+            <input type="email" id="c-email" required placeholder="nama@email.com" style="width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border-subtle);background:var(--bg-main);color:var(--text-main);box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:6px;">Subjek</label>
+            <input type="text" id="c-subject" required placeholder="Topik pesan" style="width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border-subtle);background:var(--bg-main);color:var(--text-main);box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:6px;">Pesan</label>
+            <textarea id="c-message" rows="4" required placeholder="Tulis pesan Anda di sini..." style="width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border-subtle);background:var(--bg-main);color:var(--text-main);box-sizing:border-box;resize:vertical;"></textarea>
+          </div>
+          <small id="c-feedback" style="font-size:0.82rem;font-weight:600;"></small>
+          <button type="submit" class="btn-p" style="padding:12px 22px;border-radius:999px;font-size:0.9rem;font-weight:600;cursor:pointer;align-self:flex-start;">Kirim Pesan</button>
+        </form>
+      </div>
+
+      <div class="sr-side-stack" style="display:flex;flex-direction:column;gap:20px;">
+        <div class="card" style="padding:24px;border-radius:22px;">
+          <h2 style="font-size:1.25rem;margin:0 0 12px;">Informasi Kontak</h2>
+          <p style="font-size:0.88rem;margin:6px 0;"><strong>Email:</strong> ponselsitirahma@gmail.com</p>
+          <p style="font-size:0.88rem;margin:6px 0;"><strong>Lokasi:</strong> Medan, Sumatera Utara, Indonesia</p>
+          <p style="font-size:0.88rem;margin:6px 0;"><strong>Kampus:</strong> AMIK ITMI Medan</p>
+        </div>
+
+        <div class="card" style="padding:24px;border-radius:22px;">
+          <h2 style="font-size:1.2rem;margin:0 0 12px;">Riwayat Pesan Terkirim</h2>
+          <div id="sr-chat-history" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" style="max-width:1120px;margin:40px auto 24px;padding:20px;text-align:center;font-size:0.85rem;border-top:1px solid var(--border-subtle);">
+    <p>© 2026 Siti Rahma — Mahasiswa Manajemen Informatika, AMIK ITMI Medan.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>
+
