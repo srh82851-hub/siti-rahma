@@ -1,0 +1,1003 @@
+:root{--bg:#F8FAFC;--surf:#fff;--bd:#E2E8F0;--tx:#0F172A;--mut:#475569;--ac:#0D9488;--ac2:#2563EB;--sh:0 4px 20px rgba(15,23,42,.06);--nav:rgba(248,250,252,.8);--dot:#cbd5e1;--r:16px}
+[data-theme=dark]{--bg:#0B1120;--surf:rgba(30,41,59,.7);--bd:rgba(255,255,255,.08);--tx:#F1F5F9;--mut:#94A3B8;--ac:#2DD4BF;--ac2:#60A5FA;--sh:0 4px 24px rgba(0,0,0,.35);--nav:rgba(11,17,32,.75);--dot:#1e293b}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.7 Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg) radial-gradient(circle,var(--dot) 1px,transparent 1px) 0 0/24px 24px;overflow-x:hidden;transition:background-color .3s,color .3s}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;line-height:1.2;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,6vw,3.6rem)}h2{font-size:clamp(1.6rem,4vw,2.3rem)}h3{font-size:1.15rem}
+p{margin:0 0 1em;color:var(--mut)}a{color:var(--ac);text-decoration:none}img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:4.5rem 0}.sec-h{max-width:620px;margin-bottom:2.2rem}
+.nav{position:sticky;top:0;z-index:50;background:transparent;transition:.3s}
+.nav.scrolled{background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nav-in{display:flex;align-items:center;gap:.6rem;height:68px}
+.logo{font:800 1.25rem 'Plus Jakarta Sans',sans-serif;color:var(--tx);margin-right:auto}.logo span{color:var(--ac)}
+#menu{display:flex;gap:.3rem}#menu a{color:var(--mut);padding:.45rem .9rem;border-radius:99px;font-weight:500;font-size:.95rem}
+#menu a:hover{color:var(--tx)}#menu a.active{color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--surf);color:var(--tx);cursor:pointer;font-size:1.1rem}
+#burger{display:none}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:99px;font:600 .95rem Inter,sans-serif;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn-p{background:var(--ac);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 35%,transparent)}
+.btn-o{background:var(--surf);color:var(--tx);border-color:var(--bd)}
+.hero{padding:4rem 0 3rem;background:radial-gradient(60% 60% at 15% 10%,color-mix(in srgb,var(--ac) 18%,transparent),transparent),radial-gradient(50% 50% at 90% 30%,color-mix(in srgb,var(--ac2) 16%,transparent),transparent)}
+.hero-g{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
+.badge{display:inline-block;padding:.35rem .9rem;border:1px solid var(--bd);border-radius:99px;background:var(--surf);font-size:.85rem;color:var(--mut);margin-bottom:1.2rem}
+.badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:.5rem}
+.typed{color:var(--ac);font-weight:700;min-height:1.7em;display:block;margin-bottom:.8rem}.typed::after{content:"|";animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.avatar{justify-self:center;width:min(320px,80%);aspect-ratio:1;border-radius:32% 68% 55% 45%/45% 40% 60% 55%;background:linear-gradient(135deg,var(--ac),var(--ac2));padding:8px;box-shadow:var(--sh)}
+.avatar svg{width:100%;height:100%;border-radius:inherit;background:var(--bg);display:block}
+.grid{display:grid;gap:1.4rem}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);padding:1.5rem;box-shadow:var(--sh);transition:transform .25s,border-color .25s}
+[data-theme=dark] .card{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card:hover{transform:translateY(-4px);border-color:var(--ac)}
+.stat b{display:block;font:800 2.4rem 'Plus Jakarta Sans',sans-serif;color:var(--ac)}.stat span{color:var(--mut)}
+.ph{aspect-ratio:16/10;border-radius:12px;margin-bottom:1rem;display:grid;place-items:center;color:#fff;font:700 1.1rem 'Plus Jakarta Sans',sans-serif;background:linear-gradient(135deg,hsl(var(--h) 65% 42%),hsl(calc(var(--h) + 40) 70% 52%))}
+.tag{display:inline-block;font-size:.78rem;padding:.15rem .65rem;border-radius:99px;background:color-mix(in srgb,var(--ac2) 12%,transparent);color:var(--ac2);margin:0 .3rem .3rem 0}
+.page-h{padding:3.5rem 0 1rem}
+.tl{border-left:2px solid var(--bd);padding-left:1.5rem;display:grid;gap:1.5rem}.tl>div{position:relative}
+.tl>div::before{content:"";position:absolute;left:calc(-1.5rem - 7px);top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.tl small{color:var(--ac2);font-weight:600}
+.bar{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:.5rem}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width 1.2s ease .2s}
+.in .bar i{width:var(--w)}.sk{display:flex;justify-content:space-between;font-weight:600}
+.step{counter-increment:s}.step h3::before{content:counter(s) ". ";color:var(--ac)}.steps{counter-reset:s}
+.acc{display:grid;gap:.8rem;max-width:780px}.acc button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:1rem}
+.acc button::after{content:"+";color:var(--ac);font-size:1.3rem;transition:transform .25s}.acc button[aria-expanded=true]::after{transform:rotate(45deg)}
+.acc .pn{margin:.8rem 0 0}.acc .card{padding:1.1rem 1.4rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}.filters button{padding:.5rem 1.1rem;border-radius:99px;border:1px solid var(--bd);background:var(--surf);color:var(--tx);cursor:pointer;font:500 .9rem Inter,sans-serif}
+.filters button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.item{all:unset;box-sizing:border-box;display:block;cursor:pointer;text-align:left;animation:fi .4s}.item.off{display:none}.item .card{height:100%}
+@keyframes fi{from{opacity:0;transform:scale(.96)}}
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:1rem;background:rgba(2,6,23,.65);backdrop-filter:blur(4px)}.modal.open{display:grid}
+.modal .box{width:min(640px,100%);max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:1.5rem;position:relative}
+.modal .x{position:absolute;right:1rem;top:1rem;z-index:2}
+form .f{margin-bottom:1.1rem}label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.3rem}
+input,textarea{width:100%;padding:.75rem 1rem;border-radius:12px;border:1px solid var(--bd);background:var(--surf);color:var(--tx);font:inherit}
+input.bad,textarea.bad{border-color:#DC2626}.err{color:#DC2626;font-size:.85rem;min-height:1.2em;display:block}
+.ok{display:none;padding:.9rem 1.1rem;border-radius:12px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);margin-top:1rem;font-weight:600}.ok.show{display:block}
+.msg{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;padding:1rem 0;border-bottom:1px solid var(--bd)}.msg p{margin:.2rem 0}
+.del{background:none;border:1px solid var(--bd);color:#DC2626;border-radius:8px;padding:.3rem .7rem;cursor:pointer}
+footer{border-top:1px solid var(--bd);padding:2.5rem 0;margin-top:2rem;background:var(--surf)}
+.ft{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center}.ft nav{display:flex;gap:1rem;flex-wrap:wrap}.ft p{margin:0;font-size:.9rem}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.hero-g{grid-template-columns:1fr}.avatar{order:-1;width:220px}}
+@media(max-width:768px){#burger{display:block}
+#menu{position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--bd);padding:.8rem 1.25rem;display:none}#menu.open{display:flex}
+.g2,.g3,.g4{grid-template-columns:1fr}section{padding:3rem 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* === PENYEMPURNAAN LATAR BELAKANG, GLASSMORPHISM & TEMA KALEM === */
+:root {
+  --bg-main: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --grid-color: rgba(15, 23, 42, 0.035);
+}
+
+[data-theme="dark"], body.dark, html.dark {
+  --bg-main: #0b1120;
+  --bg-card: rgba(30, 41, 59, 0.65);
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --grid-color: rgba(255, 255, 255, 0.03);
+}
+
+body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-main) !important;
+  background-image: 
+    radial-gradient(circle at 15% 15%, var(--accent-soft), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.08), transparent 45%),
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px !important;
+  background-attachment: fixed !important;
+  transition: background-color 0.4s ease, color 0.4s ease !important;
+}
+
+.card, .stat, article, .modal-box {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04) !important;
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease !important;
+}
+
+.card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08) !important;
+}
+
+.btn-p {
+  background: var(--accent) !important;
+  box-shadow: 0 4px 14px var(--accent-soft) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-p:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+}
+
+/* === PENYEMPURNAAN NAVBAR MODERN & ELEGAN === */
+header, #site-header {
+  position: sticky !important;
+  top: 14px !important;
+  z-index: 1000 !important;
+  padding: 0 16px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+header > div, header nav, #site-header > div, #site-header nav {
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 999px !important;
+  padding: 10px 24px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  transition: all 0.35s ease !important;
+}
+
+header a, #site-header a {
+  position: relative !important;
+  padding: 8px 16px !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  font-size: 0.92rem !important;
+  letter-spacing: 0.2px !important;
+  transition: all 0.3s ease !important;
+}
+
+header a:hover, #site-header a:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+header a.active, #site-header a.active, header a[aria-current="page"] {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px var(--accent-soft) !important;
+}
+
+/* Memperjelas Tombol Ganti Tema (Dark/Light Mode) */
+header button, #site-header button {
+  border-radius: 999px !important;
+  padding: 7px 14px !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--accent-soft) !important;
+  color: var(--text-main) !important;
+  cursor: pointer !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.3s ease !important;
+}
+
+header button:hover, #site-header button:hover {
+  transform: scale(1.04) !important;
+  border-color: var(--accent) !important;
+}
+
+/* === ANIMASI SAKELAR MODE GELAP & TERANG (PREMIUM SLIDING PILL) === */
+#theme-btn, button[aria-label*="tema" i], button[aria-label*="theme" i], header button:last-of-type {
+  position: relative !important;
+  width: 64px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(15, 23, 42, 0.08) !important;
+  border: 1px solid var(--border-subtle) !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  overflow: hidden !important;
+  transition: background-color 0.4s ease, border-color 0.4s ease !important;
+  font-size: 0 !important; /* Sembunyikan teks lama jika ada */
+}
+
+[data-theme="dark"] #theme-btn,
+body.dark #theme-btn,
+html.dark #theme-btn,
+[data-theme="dark"] header button:last-of-type {
+  background: rgba(45, 212, 191, 0.15) !important;
+  border-color: rgba(45, 212, 191, 0.35) !important;
+}
+
+/* Bulatan sakelar yang bergeser mulus */
+#theme-btn::before, header button:last-of-type::before {
+  content: "☀️" !important;
+  font-size: 14px !important;
+  position: absolute !important;
+  top: 3px !important;
+  left: 3px !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s ease !important;
+  transform: translateX(0px) rotate(0deg) !important;
+}
+
+/* Posisi & animasi putar saat Mode Gelap aktif */
+[data-theme="dark"] #theme-btn::before,
+body.dark #theme-btn::before,
+html.dark #theme-btn::before,
+[data-theme="dark"] header button:last-of-type::before {
+  content: "🌙" !important;
+  background: #0f172a !important;
+  transform: translateX(32px) rotate(360deg) !important;
+  box-shadow: 0 2px 8px rgba(45, 212, 191, 0.4) !important;
+}
+
+/* Efek gelombang transisi halus pada seluruh halaman */
+*, *::before, *::after {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.25s ease;
+}
+
+/* === BINGKAI FOTO PROFIL MODERN & ELEGAN === */
+.photo-frame {
+  position: relative !important;
+  width: 280px !important;
+  height: 280px !important;
+  margin: 0 auto !important;
+  border-radius: 36% 64% 58% 42% / 44% 38% 62% 56% !important;
+  padding: 8px !important;
+  background: linear-gradient(135deg, var(--accent), rgba(59, 130, 246, 0.5)) !important;
+  box-shadow: 0 20px 45px rgba(15, 118, 110, 0.2) !important;
+  animation: floatSlow 5s ease-in-out infinite !important;
+  transition: border-radius 0.6s ease, transform 0.4s ease !important;
+}
+
+.photo-frame:hover {
+  border-radius: 50% !important;
+  transform: scale(1.03) !important;
+}
+
+.photo-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: inherit !important;
+  display: block !important;
+  background: var(--bg-card) !important;
+}
+
+header button:first-of-type:not(:last-of-type), #site-header button:first-of-type:not(:last-of-type) { display: none !important; }
+
+
+/* === BINGKAI FOTO AURORA BERWARNA & INTERAKTIF === */
+.aurora-profile-wrap {
+  position: relative !important;
+  width: 280px !important;
+  height: 310px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  animation: floatSlow 5.5s ease-in-out infinite !important;
+}
+
+/* Lapisan Cahaya Gradien Berputar Halus di Belakang Foto */
+@keyframes spinAurora {
+  0% { transform: rotate(0deg) scale(1.02); }
+  50% { transform: rotate(180deg) scale(1.05); }
+  100% { transform: rotate(360deg) scale(1.02); }
+}
+
+.aurora-ring {
+  position: absolute !important;
+  inset: -4px !important;
+  border-radius: 28px !important;
+  background: linear-gradient(135deg, #0d9488, #3b82f6, #8b5cf6, #14b8a6) !important;
+  background-size: 200% 200% !important;
+  filter: blur(10px) !important;
+  opacity: 0.55 !important;
+  animation: spinAurora 10s linear infinite !important;
+  z-index: 0 !important;
+}
+
+/* Kotak Foto Utama dengan Glass Border */
+.aurora-photo-box {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 26px !important;
+  padding: 6px !important;
+  background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.3)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15) !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+[data-theme="dark"] .aurora-photo-box,
+body.dark .aurora-photo-box {
+  background: linear-gradient(145deg, rgba(45, 212, 191, 0.35), rgba(30, 41, 59, 0.8)) !important;
+  border-color: rgba(45, 212, 191, 0.3) !important;
+}
+
+.aurora-profile-wrap:hover .aurora-photo-box {
+  transform: translateY(-4px) scale(1.015) !important;
+}
+
+.aurora-photo-box img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 15% !important;
+  border-radius: 21px !important;
+  display: block !important;
+}
+
+/* Lencana Melayang (Floating Glass Chips) agar Layout Hidup */
+.floating-chip {
+  position: absolute !important;
+  z-index: 2 !important;
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-main) !important;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+  white-space: nowrap !important;
+  transition: transform 0.3s ease !important;
+}
+
+.chip-top {
+  top: 14px !important;
+  left: -24px !important;
+}
+
+.chip-bottom {
+  bottom: 16px !important;
+  right: -20px !important;
+}
+
+.aurora-profile-wrap:hover .chip-top {
+  transform: translateX(-5px) !important;
+}
+
+.aurora-profile-wrap:hover .chip-bottom {
+  transform: translateX(5px) !important;
+}
+
+/* Merapikan Tata Letak Grid Hero & Kartu Bawah */
+main section:first-of-type > div {
+  align-items: center !important;
+  gap: 2.5rem !important;
+}
+
+/* === PERBAIKAN TOMBOL TEMA AKTIF & BINGKAI FOTO === */
+@media (min-width: 769px) {
+  header button:last-of-type, #site-header button:last-of-type {
+    display: none !important; /* Sembunyikan tombol hamburger di desktop */
+  }
+}
+
+/* Tampilkan & ubah tombol tema pertama (yang aktif di JS) menjadi sakelar animasi */
+header button:first-of-type, #site-header button:first-of-type {
+  display: inline-flex !important;
+  position: relative !important;
+  width: 68px !important;
+  height: 34px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd) !important;
+  border: 1px solid rgba(14, 165, 233, 0.35) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+  z-index: 10 !important;
+  transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme="dark"] header button:first-of-type,
+body.dark header button:first-of-type,
+html.dark header button:first-of-type,
+[data-theme="dark"] #site-header button:first-of-type {
+  background: linear-gradient(135deg, #0f172a, #1e293b) !important;
+  border-color: rgba(45, 212, 191, 0.45) !important;
+}
+
+header button:first-of-type::before, #site-header button:first-of-type::before {
+  content: "☀️" !important;
+  font-size: 15px !important;
+  position: absolute !important;
+  top: 3px !important;
+  left: 4px !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s ease !important;
+  transform: translateX(0) rotate(0deg) !important;
+}
+
+[data-theme="dark"] header button:first-of-type::before,
+body.dark header button:first-of-type::before,
+html.dark header button:first-of-type::before,
+[data-theme="dark"] #site-header button:first-of-type::before {
+  content: "🌙" !important;
+  background: #0f766e !important;
+  transform: translateX(32px) rotate(360deg) !important;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.6) !important;
+}
+
+/* Penyesuaian Tone Foto Profil agar menyatu elegan dengan tema */
+.aurora-photo-box::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 6px !important;
+  border-radius: 21px !important;
+  box-shadow: inset 0 0 24px rgba(15, 23, 42, 0.22) !important;
+  pointer-events: none !important;
+}
+
+.aurora-photo-box img {
+  filter: contrast(1.03) saturate(0.92) !important;
+  object-position: center 12% !important;
+}
+
+/* === SAKELAR TEMA MANDIRI & ANTI-HILANG === */
+header button, #site-header button {
+  display: none !important; /* Sembunyikan tombol lama bawaan yang bertabrakan */
+}
+
+#sr-theme-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  position: relative !important;
+  width: 72px !important;
+  height: 36px !important;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 100%) !important;
+  border: 1.5px solid rgba(14, 165, 233, 0.35) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(14, 165, 233, 0.12) !important;
+  cursor: pointer !important;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+#sr-theme-toggle:hover {
+  transform: scale(1.05) !important;
+}
+
+/* Efek bintang mini saat Mode Gelap aktif */
+#sr-theme-toggle::after {
+  content: "✦ ✧" !important;
+  position: absolute !important;
+  left: 10px !important;
+  font-size: 9px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  opacity: 0 !important;
+  transform: translateY(6px) !important;
+  transition: all 0.45s ease !important;
+  pointer-events: none !important;
+}
+
+[data-theme="dark"] #sr-theme-toggle,
+body.dark #sr-theme-toggle {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  border-color: rgba(45, 212, 191, 0.45) !important;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(45, 212, 191, 0.18) !important;
+}
+
+[data-theme="dark"] #sr-theme-toggle::after,
+body.dark #sr-theme-toggle::after {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Lingkaran Knob yang Bergeser & Berputar */
+#sr-theme-toggle .sr-knob {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #f59e0b !important;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s ease, color 0.4s ease !important;
+  transform: translateX(0px) rotate(0deg) !important;
+}
+
+[data-theme="dark"] #sr-theme-toggle .sr-knob,
+body.dark #sr-theme-toggle .sr-knob {
+  transform: translateX(35px) rotate(360deg) !important;
+  background: #0f766e !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.65) !important;
+}
+
+#sr-theme-toggle svg {
+  width: 15px !important;
+  height: 15px !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 2.2 !important;
+  animation: none !important;
+}
+
+/* === SAKELAR MODE GELAP/TERANG BERANIMASI (ANTI-TERSEMBUNYI) === */
+#sr-theme-switch {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 5px 12px 5px 6px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%) !important;
+  border: 1.5px solid rgba(14, 165, 233, 0.35) !important;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.15) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  flex-shrink: 0 !important;
+}
+
+#sr-theme-switch:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+}
+
+[data-theme="dark"] #sr-theme-switch,
+body.dark #sr-theme-switch {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  border-color: rgba(45, 212, 191, 0.45) !important;
+  box-shadow: 0 4px 16px rgba(45, 212, 191, 0.2) !important;
+}
+
+#sr-theme-switch .sr-icon-circle {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  color: #f59e0b !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.4s ease, color 0.4s ease !important;
+}
+
+[data-theme="dark"] #sr-theme-switch .sr-icon-circle,
+body.dark #sr-theme-switch .sr-icon-circle {
+  background: #0f766e !important;
+  color: #ffffff !important;
+  transform: rotate(360deg) !important;
+}
+
+#sr-theme-switch .sr-label {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  color: #0369a1 !important;
+  letter-spacing: 0.3px !important;
+}
+
+[data-theme="dark"] #sr-theme-switch .sr-label,
+body.dark #sr-theme-switch .sr-label {
+  color: #5eead4 !important;
+}
+
+/* === MENGISI RUANG KOSONG DI HERO DENGAN TECH BADGES === */
+.sr-tech-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 22px !important;
+}
+
+.sr-tech-pill {
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-muted) !important;
+  backdrop-filter: blur(8px) !important;
+  transition: all 0.3s ease !important;
+}
+
+.sr-tech-pill:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Merapikan jarak antar bagian agar padat dan proporsional */
+main section:first-of-type {
+  padding-top: 2.5rem !important;
+  padding-bottom: 2.5rem !important;
+}
+
+/* === PENYESUAIAN BINGKAI PROFIL AGAR LOGO AMIK ITMI TERLIHAT UTUH & ELEGAN === */
+.aurora-profile-wrap {
+  width: 270px !important;
+  height: 335px !important;
+  animation: none !important; /* Hentikan gerakan naik-turun berlebihan agar terlihat tenang & berkelas */
+}
+
+.aurora-ring {
+  opacity: 0.35 !important; /* Kurangi intensitas cahaya belakang agar tidak berlebihan */
+  filter: blur(12px) !important;
+}
+
+.aurora-photo-box img {
+  object-fit: cover !important;
+  object-position: center 22% !important; /* Geser framing sedikit ke bawah agar jas & logo AMIK ITMI terlihat penuh */
+}
+
+/* Pindahkan posisi lencana agar tidak menutupi logo almamater */
+.chip-top {
+  top: -12px !important;
+  left: 16px !important;
+}
+
+.chip-bottom {
+  bottom: -12px !important;
+  right: 16px !important;
+}
+
+/* === PALET ESTETIK FEMININ MODERN (ROSE QUARTZ, DUSTY MAUVE & CHAMPAGNE) === */
+:root {
+  --bg-main: #fdf8fa !important; /* Soft Ivory Blush */
+  --bg-card: rgba(255, 255, 255, 0.86) !important;
+  --text-main: #2d1e2f !important; /* Deep Plum Charcoal (Lembut & Berkelas) */
+  --text-muted: #6e596f !important;
+  --accent: #be185d !important; /* Rose Berry Elegan */
+  --accent-secondary: #9d174d !important;
+  --accent-soft: rgba(190, 24, 93, 0.09) !important;
+  --border-subtle: rgba(190, 24, 93, 0.14) !important;
+  --grid-color: rgba(190, 24, 93, 0.03) !important;
+}
+
+/* Mode Gelap: Velvet Plum & Rose Gold (Mewah & Nyaman di Mata) */
+[data-theme="dark"], body.dark, html.dark {
+  --bg-main: #161019 !important; /* Deep Velvet Plum */
+  --bg-card: rgba(34, 24, 40, 0.72) !important;
+  --text-main: #f8eff4 !important;
+  --text-muted: #cbb7c6 !important;
+  --accent: #f472b6 !important; /* Soft Rose Pink */
+  --accent-secondary: #e879f9 !important;
+  --accent-soft: rgba(244, 114, 182, 0.12) !important;
+  --border-subtle: rgba(244, 114, 182, 0.16) !important;
+  --grid-color: rgba(244, 114, 182, 0.03) !important;
+}
+
+/* Latar Belakang Berlapis (Soft Silk Aurora + Subtle Architectural Grid) */
+body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-main) !important;
+  background-image: 
+    radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.14), transparent 45%),
+    radial-gradient(circle at 88% 22%, rgba(192, 132, 252, 0.12), transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(251, 207, 232, 0.12), transparent 50%),
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px !important;
+  background-attachment: fixed !important;
+}
+
+/* Warna Teks Dinamis & Aksentuasi */
+h1, h2, h3, .logo, strong {
+  color: var(--text-main) !important;
+}
+
+p, .muted, small {
+  color: var(--text-muted) !important;
+}
+
+.stat h2, .stat .num, span[class*="type"], #typing {
+  color: var(--accent) !important;
+}
+
+/* Bingkai Foto Profil Rose Gold & Lilac Aurora */
+.aurora-ring {
+  background: linear-gradient(135deg, #f472b6, #c084fc, #fb7185, #e879f9) !important;
+  opacity: 0.42 !important;
+  filter: blur(14px) !important;
+}
+
+.aurora-photo-box {
+  background: linear-gradient(145deg, rgba(255, 241, 242, 0.95), rgba(243, 232, 255, 0.6)) !important;
+  border: 1.5px solid rgba(244, 114, 182, 0.35) !important;
+  box-shadow: 0 18px 40px rgba(190, 24, 93, 0.14) !important;
+}
+
+[data-theme="dark"] .aurora-photo-box,
+body.dark .aurora-photo-box {
+  background: linear-gradient(145deg, rgba(244, 114, 182, 0.25), rgba(34, 24, 40, 0.85)) !important;
+  border-color: rgba(244, 114, 182, 0.3) !important;
+}
+
+.aurora-photo-box img {
+  object-fit: cover !important;
+  object-position: center 26% !important; /* Menampilkan logo AMIK ITMI dengan jelas */
+}
+
+/* Tombol Utama Rose Berry Elegan */
+.btn-p {
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary)) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 6px 20px rgba(190, 24, 93, 0.22) !important;
+}
+
+/* Sakelar Tema menyesuaikan palet Rose & Velvet */
+#sr-theme-switch {
+  background: linear-gradient(135deg, #fce7f3 0%, #fae8ff 100%) !important;
+  border-color: rgba(190, 24, 93, 0.25) !important;
+}
+
+#sr-theme-switch .sr-label {
+  color: #9d174d !important;
+}
+
+[data-theme="dark"] #sr-theme-switch,
+body.dark #sr-theme-switch {
+  background: linear-gradient(135deg, #24172b 0%, #161019 100%) !important;
+  border-color: rgba(244, 114, 182, 0.35) !important;
+}
+
+[data-theme="dark"] #sr-theme-switch .sr-icon-circle,
+body.dark #sr-theme-switch .sr-icon-circle {
+  background: #be185d !important;
+}
+
+[data-theme="dark"] #sr-theme-switch .sr-label,
+body.dark #sr-theme-switch .sr-label {
+  color: #f9a8d4 !important;
+}
+
+/* === PENYESUAIAN JARAK NAVBAR & PANEL RIWAYAT + 10 EMOJI === */
+main {
+  padding-top: 28px !important;
+}
+
+.sr-side-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+
+.sr-emoji-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+
+.sr-emoji-btn {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  padding: 8px 4px !important;
+  border-radius: 14px !important;
+  background: var(--bg-main) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-main) !important;
+  cursor: pointer !important;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.sr-emoji-btn:hover {
+  transform: translateY(-3px) scale(1.05) !important;
+  border-color: var(--accent) !important;
+}
+
+.sr-emoji-btn.voted {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 4px 12px var(--accent-soft) !important;
+}
+
+.sr-emoji-icon {
+  font-size: 1.25rem !important;
+  line-height: 1 !important;
+}
+
+.sr-emoji-count {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  color: var(--text-muted) !important;
+}
+
+.sr-emoji-btn.voted .sr-emoji-count {
+  color: var(--accent) !important;
+}
+
+.sr-history-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+  max-height: 290px !important;
+  overflow-y: auto !important;
+}
+
+.sr-msg-item {
+  padding: 12px 14px !important;
+  border-radius: 14px !important;
+  background: var(--bg-main) !important;
+  border: 1px solid var(--border-subtle) !important;
+  position: relative !important;
+}
+
+.sr-msg-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 4px !important;
+  font-size: 0.82rem !important;
+}
+
+.sr-msg-del {
+  background: transparent !important;
+  border: none !important;
+  color: #ef4444 !important;
+  font-size: 0.75rem !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+}
+
+/* === REAKSI EMOJI GAYA FACEBOOK PADA TIAP RIWAYAT PESAN === */
+#sr-emoji-card {
+  display: none !important; /* Sembunyikan kartu emoji terpisah karena sudah menyatu di tiap pesan */
+}
+
+.fb-react-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: 10px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  position: relative !important;
+}
+
+.fb-react-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  background: var(--bg-main) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-muted) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+}
+
+.fb-react-trigger:hover, .fb-react-trigger.active {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+/* Dock 10 Emoji Melayang ala Facebook saat Hover/Klik */
+.fb-emoji-dock {
+  position: absolute !important;
+  bottom: 100% !important;
+  left: 0 !important;
+  margin-bottom: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(8px) scale(0.92) !important;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  z-index: 50 !important;
+}
+
+.fb-react-wrap:hover .fb-emoji-dock,
+.fb-react-wrap.open .fb-emoji-dock {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+.fb-dock-item {
+  background: transparent !important;
+  border: none !important;
+  font-size: 1.25rem !important;
+  padding: 3px 4px !important;
+  cursor: pointer !important;
+  border-radius: 50% !important;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  line-height: 1 !important;
+}
+
+.fb-dock-item:hover {
+  transform: scale(1.38) translateY(-4px) !important;
+}
+
+.fb-dock-item.selected {
+  background: var(--accent-soft) !important;
+  transform: scale(1.15) !important;
+}
+
+/* Ringkasan Reaksi di Samping Kanan Pesan */
+.fb-react-summary {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  background: var(--bg-main) !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+/* === PERBAIKAN POSISI DOCK 10 EMOJI AGAR TIDAK TERPOTONG === */
+.sr-side-stack .card,
+.sr-side-stack .card > div {
+  overflow: visible !important;
+}
+
+.fb-emoji-dock {
+  left: -6px !important;
+  padding: 5px 8px !important;
+  gap: 2px !important;
+  z-index: 999 !important;
+}
+
+.fb-dock-item {
+  font-size: 1.15rem !important;
+  padding: 3px !important;
+}
+
+.aurora-profile-wrap svg { display: none !important; }
+
